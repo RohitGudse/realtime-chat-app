@@ -1,16 +1,14 @@
 
 import { io } from "socket.io-client";
 
-const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:5000";
+const SERVER_URL = import.meta.env.VITE_SOCKET_URL ?? "http://localhost:5000";
 
-const socketConfig = {
+const socket = io(SERVER_URL, {
+  autoConnect: false,
   transports: ["websocket"],
   reconnection: true,
   reconnectionAttempts: 5,
   reconnectionDelay: 1000,
-  autoConnect: false,
-};
-
-const socket = io(SOCKET_URL, socketConfig);
+});
 
 export default socket;
